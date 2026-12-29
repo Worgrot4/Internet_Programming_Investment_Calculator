@@ -1,21 +1,13 @@
 import { useState } from "react"
-function UserInput(){
+function UserInput({variable, setter, name}){
+    function change(event) {
+        setter(event.target.value)
+    }
     return(
-        <section id="user-input" className="input-group">
-            <ol>
-                <label>INITIAL INVESTMENT</label>
-                <input type="number"></input>
-                <label>EXPECTED RETURN</label>
-                <input type="number"></input>
-            </ol>
-            <ol>
-                <label>ANNUAL INVESTMENT</label>
-                <input type="number"></input>
-                <label>DURATION</label>
-                <input type="number"></input>
-            </ol>
-
-        </section>
+        <>
+            <label>{name}</label>
+            <input onChange={change} value = {variable} type="number"></input>
+        </>
     )
 }
 export default UserInput;
