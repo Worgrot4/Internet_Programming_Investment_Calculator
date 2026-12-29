@@ -9,7 +9,9 @@ function Result({initValue, expValue, annValue, durValue}){
             duration: Number(durValue)
         }) : results=null
     }
-
+    if (durValue<=1) {
+        return (<p className="center">Duration must be 1 or greater</p>)
+    }
     return(
         <>
             <table className="center" id="result">
@@ -39,7 +41,7 @@ function Result({initValue, expValue, annValue, durValue}){
                 </tbody>
             
             </table>
-            {durValue>=1 ? "" : (<p className="center">Duration must be 1 or greater</p>)}
+            {durValue>=1 ? "" : ""}
         </>
     )
 }
