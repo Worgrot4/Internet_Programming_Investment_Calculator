@@ -26,14 +26,14 @@ function App() {
     <>
       <Header />
       <section id="user-input" className="input-group">
-        <ol>
+        <div>
           <UserInput title="INITIAL INVESTMENT" variable={init} setter={setInit}/>
           <UserInput title="EXPECTED RETURN" variable={exp} setter={setExp}/>
-        </ol>
-        <ol>
+        </div>
+        <div>
           <UserInput title="ANNUAL INVESTMENT" variable={ann} setter={setAnn}/>
           <UserInput title="DURATION" variable={dur} setter={setDur}/>
-        </ol>
+        </div>
       </section>
       <Result init={init} exp={exp} ann={ann} dur={dur}/>
     </>
