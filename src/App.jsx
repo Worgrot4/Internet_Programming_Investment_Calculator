@@ -10,7 +10,7 @@ function App() {
   const [dur, setDur] = useState("")
 
   return (
-    <body>
+    <>
       <Header />
         <section id="user-input" className="input-group">
           <div>
@@ -31,7 +31,7 @@ function App() {
           </div>
         </section>
         <Result initValue={init} expValue={exp} annValue={ann} durValue={dur}/>
-    </body>
+    </>
   )
 }
 
