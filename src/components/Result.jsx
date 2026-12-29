@@ -1,12 +1,12 @@
 import { calculateInvestmentResults, formatter } from "../util/investment";
-function Result({init, exp, ann, dur}){
+function Result({initValue, expValue, annValue, durValue}){
     let results
     function calculate() {
-        dur>=1 ? results = calculateInvestmentResults({
-            initialInvestment: Number(init),
-            annualInvestment: Number(ann),
-            expectedReturn: Number(exp),
-            duration: Number(dur)
+        durValue>=1 ? results = calculateInvestmentResults({
+            initialInvestment: Number(initValue),
+            annualInvestment: Number(annValue),
+            expectedReturn: Number(expValue),
+            duration: Number(durValue)
         }) : results=null
     }
     return(
@@ -30,15 +30,15 @@ function Result({init, exp, ann, dur}){
                                 <td>{row.year}</td>
                                 <td>{formatter.format(row.valueEndOfYear)}</td>
                                 <td>{formatter.format(row.interest)}</td>
-                                <td>{formatter.format((row.valueEndOfYear - ((1+rowIndex)*ann+Number(init))))}</td>
-                                <td>{formatter.format((1+rowIndex)*ann+Number(init))}</td>
+                                <td>{formatter.format((row.valueEndOfYear - ((1+rowIndex)*annValue+Number(initValue))))}</td>
+                                <td>{formatter.format((1+rowIndex)*annValue+Number(initValue))}</td>
                             </tr>
                         )) : ""
                     }
                 </tbody>
             
             </table>
-            {results ? "" : "Duration must be 1 or greater"}
+            {durValue>=1 ? "" : "Duration must be 1 or greater"}
         </>
     )
 }

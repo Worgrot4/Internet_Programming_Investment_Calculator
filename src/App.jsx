@@ -9,33 +9,28 @@ function App() {
   const [ann, setAnn] = useState("")
   const [dur, setDur] = useState("")
 
-  function handleChangedInitial() {
-    setInit()
-  }
-  function handleChangedExpected() {
-    setExp()
-  }
-  function handleChangedAnnual() {
-    setAnn()
-  }
-  function handleChangedDuration() {
-    setDur()
-  }
-
   return (
     <>
       <Header />
       <section id="user-input" className="input-group">
         <div>
-          <UserInput title="INITIAL INVESTMENT" variable={init} setter={setInit}/>
-          <UserInput title="EXPECTED RETURN" variable={exp} setter={setExp}/>
+          <p>
+            <UserInput title="INITIAL INVESTMENT" variable={init} setter={setInit}/>
+          </p>
+          <p>
+            <UserInput title="EXPECTED RETURN" variable={exp} setter={setExp}/>
+          </p>
         </div>
         <div>
-          <UserInput title="ANNUAL INVESTMENT" variable={ann} setter={setAnn}/>
-          <UserInput title="DURATION" variable={dur} setter={setDur}/>
+          <p>
+            <UserInput title="ANNUAL INVESTMENT" variable={ann} setter={setAnn}/>
+          </p>
+          <p>
+            <UserInput title="DURATION" variable={dur} setter={setDur}/>
+          </p>
         </div>
       </section>
-      <Result init={init} exp={exp} ann={ann} dur={dur}/>
+      <Result initValue={init} expValue={exp} annValue={ann} durValue={dur}/>
     </>
   )
 }
