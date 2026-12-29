@@ -10,9 +10,6 @@ function Result({initValue, expValue, annValue, durValue}){
         }) : results=null
     }
 
-    function errorMessage() {
-        return (<p className="center">Duration must be 1 or greater</p>)
-    }
     return(
         <>
             <table className="center" id="result">
@@ -42,7 +39,7 @@ function Result({initValue, expValue, annValue, durValue}){
                 </tbody>
             
             </table>
-            {durValue>=1 ? "" : errorMessage()}
+            {durValue>=1 ? "" : (<p className="center">Duration must be 1 or greater</p>)}
         </>
     )
 }
