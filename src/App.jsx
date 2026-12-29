@@ -1,6 +1,12 @@
+import UserInput from "./components/User-Input"
+import Header from "./components/Header"
 function App() {
   return (
-    <h1>React Investment Calculator</h1>
+    <>
+      <Header />
+      <UserInput id="user-input" />
+      <Result />
+    </>
   )
 }
 
